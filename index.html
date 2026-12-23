@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شجره‌نامه دیجیتال نوادگان احمد بابا</title>
+<style>
+body{background:#f9f7f2;color:#1f2937;font-family:tahoma,sans-serif;margin:0;line-height:1.6}
+header{background:#133322;color:#fff;text-align:center;padding:25px 15px 40px;border-bottom:4px solid #d4af37;border-radius:0 0 25px 25px}
+h1{color:#d4af37;font-size:1.5rem;margin:8px 0}
+.badge{display:inline-block;border:1px solid #d4af37;color:#f3e5ab;padding:4px 16px;border-radius:50px;font-size:.85rem;margin-top:10px}
+.search{max-width:600px;margin:-22px auto 15px;padding:0 15px}
+.search input{width:100%;padding:12px 18px;border-radius:50px;border:2px solid #d4af37;font-size:.9rem;box-sizing:border-box}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 10px 15px}
+.tab{background:#fff;color:#133322;border:1px solid #133322;padding:7px 14px;border-radius:50px;font-weight:bold;cursor:pointer}
+.tab.active{background:#133322;color:#d4af37}
+.box{max-width:650px;margin:0 auto;padding:0 15px 40px}
+.sec{display:none}.sec.active{display:block}
+.card{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;border-right:5px solid #d4af37;box-shadow:0 2px 6px rgba(0,0,0,.07)}
+.tag{background:#ecfdf5;color:#065f46;font-size:.75rem;padding:2px 8px;border-radius:10px;font-weight:bold}
+.name{font-size:1.1rem;font-weight:bold;color:#133322;margin:6px 0}
+.kids{background:#f8fafc;padding:8px;border-radius:8px;margin-top:6px;font-size:.85rem}
+.btn{display:block;text-align:center;background:#133322;color:#d4af37;text-decoration:none;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+<div>به نام خداوند بخشنده مهربان</div>
+<h1>شجره‌نامه دیجیتال نوادگان احمد بابا</h1>
+<div style="font-size:.85rem;color:#d1d5db">سامانه جامع صله رحم و گنجینه یادبود بزرگان خاندان</div>
+<div class="badge" id="stat">📊 آمار ثبت‌شده: ۵ خانوار</div>
+</header>
+<div class="search"><input id="q" placeholder="🔍 جستجوی نام، پدر، همسر، فرزند یا روستا..." onkeyup="run()"></div>
+<div class="tabs">
+<button class="tab active" onclick="go('t',this)">🌳 شجره‌نامه</button>
+<button class="tab" onclick="go('g',this)">🖼️ گالری تصاویر</button>
+<button class="tab" onclick="go('m',this)">📍 آرامگاه</button>
+<button class="tab" onclick="go('a',this)">👥 کارگروه اجرایی</button>
+</div>
+<div class="box">
+<div id="t" class="sec active"></div>
+<div id="g" class="sec"><div class="card"><h3>🖼️ گالری تصاویر بزرگان</h3><p>تصاویر بزرگان خاندان (بی‌بی سارا، عبدالرحمان احمدیان و سایر بزرگان) در این بخش نمایش داده می‌شود.</p></div></div>
+<div id="m" class="sec"><div class="card"><h3>📍 موقعیت آرامگاه احمد بابا</h3><p>برای مسیریابی روی دکمه زیر بزنید:</p><a href="https://google.com" target="_blank" class="btn">🗺️ باز کردن نقشه Google Maps</a></div></div>
+<div id="a" class="sec"><div class="card"><h3>📋 کارگروه اجرایی سامانه</h3><p>🔹 <b>طراح و مجری فنی:</b> سید علی خلیلی<br>🔹 <b>مدیران و گردآورندگان:</b> سید محمد سلیم احمدیان، سید موسی خوجه‌ای، سید عبدالحلیم خوجه‌ای<br>📅 <b>تاریخ راه‌اندازی:</b> آذر ۱۴۰۴</p></div></div>
+</div>
+<script>
+const db=[
+{b:"رحیم‌وردی",n:"سید محمد سلیم احمدیان",f:"رحیم وردی",g:"سید احمد بابا",s:"سیده سمیه خلیلی",c:["آسیه سادات","هایده سادات","سید سراج‌الدین","سیده صالحه"],l:"گلستان، کلاله - یاساقلق شمالی"},
+{b:"سید عبدالغفور",n:"سید علی خلیلی",f:"سید عبدالغفور",g:"سید عبدالقادر",s:"آی ناز آق آتابای",c:["سید محمد ایلیا","سید ایلهان"],l:"گلستان، گنبدکاووس"},
+{b:"سید سلیمان ایشان",n:"سید مهدی خوجه‌ای",f:"سید عثمان خوجه‌ای",g:"سید سلیمان ایشان",s:"سیده مرجانه سعیدی",c:["سید فاتح","سید هاتف"],l:"گلستان، کلاله - یاساقلق"},
+{b:"سید عبدالجلیل خلیلی",n:"سید احمد خلیلی",f:"سید عبدالباقی خلیلی",g:"سید عبدالجلیل خلیلی",s:"سیده زهرا خوجه‌ای",c:["سید محمدحسان","سید محمدامین","سید علی"],l:"گلستان، کلاله"},
+{b:"سید سلیمان ایشان",n:"عبدالباقی خوجه‌ای",f:"سید عثمان خوجه",g:"سلیمان ایشان",s:"عالیه ایشانی",c:["طیبه خوجه","محمدصلاح"],l:"گلستان، کلاله"}
+];
+function run(){
+const v=document.getElementById('q').value.trim();
+const res=db.filter(p=>(p.n+p.f+p.g+p.s+p.c.join()+p.l+p.b).includes(v));
+document.getElementById('t').innerHTML=res.map(p=>`<div class="card"><span class="tag">#شاخه_${p.b}</span><div class="name">👤 ${p.n}</div><div>👨 پدر: ${p.f} | 👴 پدربزرگ: ${p.g}</div><div>💍 همسر: ${p.s}</div><div class="kids">👨‍👩‍👧‍👦 فرزندان: ${p.c.join('، ')}</div><div style="margin-top:5px">📍 ${p.l}</div><div style="color:#059669;font-weight:bold;margin-top:5px">✅ در قید حیات</div></div>`).join('');
+}
+function go(id,btn){
+document.querySelectorAll('.sec').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');btn.classList.add('active');
+}
+run();
+</script>
+</body>
+</html>
