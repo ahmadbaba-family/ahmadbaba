@@ -27,8 +27,47 @@ h1{color:#d4af37;font-size:1.55rem;margin:8px 0}
 .dead{color:#475569;font-weight:bold;margin-top:7px;font-size:.85rem}
 .btn{display:block;text-align:center;background:#133322;color:#d4af37;text-decoration:none;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px}
 </style>
+<meta name="robots" content="noindex, nofollow">
+
 </head>
 <body>
+<div id="lock-screen" style="position:fixed;inset:0;background:#133322;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;color:#fff;font-family:inherit;">
+  <div style="background:#1a422d;padding:30px 25px;border-radius:16px;border:1px solid #d4af37;max-width:340px;width:100%;box-shadow:0 10px 25px rgba(0,0,0,0.4);">
+    <div style="font-size:2.5rem;margin-bottom:10px;">🌳</div>
+    <h2 style="color:#d4af37;margin:0 0 10px 0;font-size:1.2rem;">شجره‌نامه دیجیتال نوادگان احمد بابا</h2>
+    <p style="font-size:.85rem;color:#d1d5db;margin-bottom:20px;line-height:1.6;">ورود به این سامانه فقط برای اعضای محترم خانواده مجاز است. لطفاً رمز عبور گروه را وارد کنید:</p>
+    <input type="text" id="pass-input" placeholder="رمز عبور..." style="width:100%;padding:12px;border-radius:10px;border:none;text-align:center;font-size:1.1rem;margin-bottom:12px;box-sizing:border-box;outline:none;color:#133322;font-weight:bold;">
+    <button onclick="checkPass()" style="width:100%;padding:12px;border-radius:10px;border:none;background:#d4af37;color:#133322;font-weight:bold;font-size:1rem;cursor:pointer;">ورود به شجره‌نامه</button>
+    <p id="pass-err" style="color:#fca5a5;font-size:.85rem;margin-top:12px;display:none;">❌ رمز عبور اشتباه است!</p>
+  </div>
+</div>
+
+<script>
+  const FAMILY_PASS = "1369";
+
+  function toEnDigits(str) {
+    return str.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  }
+
+  if(localStorage.getItem("ahmadbaba_auth") === FAMILY_PASS) {
+    document.getElementById("lock-screen").style.display = "none";
+  }
+
+  function checkPass() {
+    const val = toEnDigits(document.getElementById("pass-input").value.trim());
+    if(val === FAMILY_PASS) {
+      localStorage.setItem("ahmadbaba_auth", FAMILY_PASS);
+      document.getElementById("lock-screen").style.display = "none";
+    } else {
+      document.getElementById("pass-err").style.display = "block";
+    }
+  }
+
+  document.getElementById("pass-input").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") checkPass();
+  });
+</script>
+
 <header>
 <div style="font-size:.9rem;color:#e5e7eb">به نام خداوند بخشنده مهربان</div>
 <h1>شجره‌نامه دیجیتال نوادگان احمد بابا</h1>
