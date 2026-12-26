@@ -49,14 +49,10 @@ h1{color:#d4af37;font-size:1.55rem;margin:8px 0}
     return str.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
   }
 
-  if(localStorage.getItem("ahmadbaba_auth") === FAMILY_PASS) {
-    document.getElementById("lock-screen").style.display = "none";
-  }
-
   function checkPass() {
     const val = toEnDigits(document.getElementById("pass-input").value.trim());
     if(val === FAMILY_PASS) {
-      localStorage.setItem("ahmadbaba_auth", FAMILY_PASS);
+      
       document.getElementById("lock-screen").style.display = "none";
     } else {
       document.getElementById("pass-err").style.display = "block";
