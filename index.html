@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شجره‌نامه دیجیتال نوادگان احمد بابا</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{margin:0;background:#f8f7f2;color:#1f2937}
+header{background:linear-gradient(135deg,#133322,#1e4d34);color:#fff;text-align:center;padding:28px 15px 38px;border-bottom:4px solid #d4af37}
+header h1{color:#d4af37;margin:6px 0;font-size:1.55rem}
+.badge{display:inline-block;background:rgba(212,175,55,.15);border:1px solid #d4af37;color:#fde68a;padding:5px 15px;border-radius:20px;font-size:.82rem;margin-top:8px}
+.search{max-width:520px;margin:-22px auto 15px;padding:0 15px}
+.search input{width:100%;padding:13px 18px;border-radius:50px;border:2px solid #d4af37;font-size:.92rem;outline:none;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 10px 15px}
+.tab{background:#fff;color:#133322;border:1.5px solid #133322;padding:7px 14px;border-radius:50px;font-weight:bold;cursor:pointer;font-size:.85rem;transition:.2s}
+.tab.active{background:#133322;color:#d4af37;border-color:#d4af37}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px}
+.chip{background:#e5e7eb;border:none;padding:6px 12px;border-radius:20px;font-size:.8rem;white-space:nowrap;cursor:pointer;font-weight:bold}
+.chip.active{background:#133322;color:#d4af37}
+.box{max-width:760px;margin:0 auto;padding:0 15px 40px}
+.sec{display:none}.sec.active{display:block}
+.card{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;border-right:5px solid #d4af37;box-shadow:0 2px 7px rgba(0,0,0,.07)}
+.tag{background:#ecfdf5;color:#065f46;font-size:.75rem;padding:3px 9px;border-radius:10px;font-weight:bold;display:inline-block}
+.name{font-size:1.12rem;font-weight:bold;color:#133322;margin:7px 0}
+.kids{background:#f9fafb;padding:8px 11px;border-radius:8px;margin-top:8px;font-size:.86rem;line-height:1.7;border:1px solid #eee}
+.alive{color:#059669;font-weight:bold;font-size:.85rem}
+.dead{color:#4b5563;font-weight:bold;font-size:.85rem}
+.btn{display:block;text-align:center;background:#133322;color:#d4af37;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:12px;border:none;cursor:pointer;width:100%}
+.finder-box{background:#fff;border:1.5px solid #d4af37;border-radius:14px;padding:14px;margin-bottom:15px;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.finder-title{font-weight:bold;color:#133322;font-size:.95rem;margin-bottom:10px;text-align:center}
+.finder-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.finder-row select{flex:1;min-width:130px;padding:9px;border-radius:10px;border:1.5px solid #133322;background:#f8f7f2;font-size:.85rem;color:#133322;font-weight:bold}
+.finder-res{margin-top:10px;padding:10px;border-radius:10px;background:#ecfdf5;border:1px solid #059669;color:#065f46;font-size:.85rem;line-height:1.7;display:none}
+.mode-switch{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.mode-btn{background:#fff;border:1.5px solid #d4af37;color:#133322;padding:6px 14px;border-radius:20px;font-size:.82rem;font-weight:bold;cursor:pointer}
+.mode-btn.active{background:#133322;color:#d4af37}
+.sun-wrap{background:#fff;border-radius:16px;padding:12px;border:1.5px solid #e5e7eb;text-align:center;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.breadcrumb{font-size:.8rem;color:#133322;background:#fef3c7;padding:6px 12px;border-radius:20px;display:inline-block;margin-bottom:8px;font-weight:bold;cursor:pointer}
+#sunburst-svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto;user-select:none}
+.tree-scroll{overflow-x:auto;padding:15px 5px;text-align:right;display:none}
+.tree-ul{list-style:none;padding-right:18px;margin:0;border-right:2px solid #d4af37}
+.tree-li{margin:8px 0;position:relative}
+.tree-li::before{content:"";position:absolute;right:-18px;top:14px;width:15px;height:2px;background:#d4af37}
+.node-pill{display:inline-block;background:#f8f7f2;border:1.5px solid #133322;color:#133322;padding:5px 12px;border-radius:20px;font-size:.84rem;font-weight:bold;cursor:pointer}
+.node-pill.root-pill{background:#133322;color:#d4af37;border-color:#d4af37}
+.node-toggle{display:inline-block;width:20px;height:20px;line-height:18px;text-align:center;background:#133322;color:#d4af37;border-radius:50%;font-size:.75rem;margin-left:5px;cursor:pointer}
+.detail-modal{background:#fff;border:2px solid #d4af37;border-radius:14px;padding:14px;margin-top:12px;text-align:right;box-shadow:0 4px 14px rgba(0,0,0,.1);display:none}
+</style>
+</head>
+<body>
+
+<div id="lock-screen" style="position:fixed;inset:0;background:linear-gradient(135deg,#0d2418,#1e4d34);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:rgba(255,255,255,0.08);border:2px solid #d4af37;border-radius:20px;padding:30px 20px;max-width:360px;width:100%;text-align:center;color:#fff;box-shadow:0 10px 25px rgba(0,0,0,0.4);">
+    <div style="font-size:2.5rem;margin-bottom:10px;">🌳</div>
+    <h2 style="color:#d4af37;margin:0 0 10px 0;font-size:1.2rem;">شجره‌نامه دیجیتال نوادگان احمد بابا</h2>
+    <p style="font-size:.85rem;color:#d1d5db;margin-bottom:20px;line-height:1.6;">ورود به این سامانه فقط برای اعضای محترم خانواده مجاز است. لطفاً رمز عبور گروه را وارد کنید</p>
+    <input type="password" id="pass-input" placeholder="... رمز عبور" style="width:100%;padding:12px;border-radius:10px;border:none;text-align:center;font-size:1.1rem;margin-bottom:12px;box-sizing:border-box;outline:none;color:#133322;font-weight:bold;">
+    <button onclick="checkPass()" style="width:100%;padding:12px;border-radius:10px;border:none;background:#d4af37;color:#133322;font-weight:bold;font-size:1rem;cursor:pointer;">ورود به شجره‌نامه</button>
+    <p id="pass-err" style="color:#fca5a5;font-size:.85rem;margin-top:12px;display:none;">❌ رمز عبور اشتباه است!</p>
+  </div>
+</div>
+
+<script>
+const FAMILY_PASS = "1369";
+function toEnDigits(str) {
+  return str.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+}
+function checkPass() {
+  const val = toEnDigits(document.getElementById("pass-input").value.trim());
+  if (val === FAMILY_PASS) {
+    document.getElementById("lock-screen").style.display = "none";
+  } else {
+    document.getElementById("pass-err").style.display = "block";
+  }
+}
+document.getElementById("pass-input").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") checkPass();
+});
+</script>
+
+<header>
+  <div style="font-size:.9rem;color:#e5e7eb">به نام خداوند بخشنده مهربان</div>
+  <h1>شجره‌نامه دیجیتال نوادگان احمد بابا</h1>
+  <div style="font-size:.85rem;color:#d1d5db">سامانه جامع صله رحم، شناخت ریشه‌ها و گنجینه یادبود بزرگان خاندان</div>
+  <div class="badge" id="stat">📊 آمار ثبت‌شده: ۵۱ خانوار</div>
+</header>
+
+<div class="search"><input id="q" placeholder="🔍 جستجوی نام، پدر، همسر، فرزند یا روستا..." onkeyup="run()"></div>
+
+<div class="tabs">
+  <button class="tab active" onclick="go('t',this)">🌳 شجره‌نامه</button>
+  <button class="tab" onclick="go('sun',this)">☀️ درخت خورشیدی و ردیاب نسب</button>
+  <button class="tab" onclick="go('g',this)">🖼️ گالری تصاویر</button>
+  <button class="tab" onclick="go('m',this)">📍 آرامگاه</button>
+  <button class="tab" onclick="go('a',this)">👥 کارگروه اجرایی</button>
+</div>
+
+<div class="box">
+  <div id="t" class="sec active">
+    <div class="filters">
+      <button class="chip active" onclick="setB('all',this)">همه شاخه‌ها (51)</button>
+      <button class="chip" onclick="setB('رحیم‌وردی',this)">رحیم‌وردی</button>
+      <button class="chip" onclick="setB('عبدالغفور',this)">سید عبدالغفور</button>
+      <button class="chip" onclick="setB('عبدالجلیل',this)">سید عبدالجلیل</button>
+      <button class="chip" onclick="setB('محمود ایشان',this)">سید محمود ایشان</button>
+      <button class="chip" onclick="setB('سلیمان ایشان',this)">سید سلیمان ایشان</button>
+      <button class="chip" onclick="setB('سایر',this)">سایر شاخه‌ها</button>
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <div id="sun" class="sec">
+    <div class="finder-box">
+      <div class="finder-title">🧭 ردیاب هوشمند نسبت فامیلی</div>
+      <div class="finder-row">
+        <select id="p1-sel" onchange="calcRel()"><option value="">انتخاب نفر اول...</option></select>
+        <select id="p2-sel" onchange="calcRel()"><option value="">انتخاب نفر دوم...</option></select>
+      </div>
+      <div id="rel-output" class="finder-res"></div>
+    </div>
+
+    <div class="mode-switch">
+      <button id="btn-radial" class="mode-btn active" onclick="switchTreeMode('radial')">☀️ نمای درخت خورشیدی</button>
+      <button id="btn-branch" class="mode-btn" onclick="switchTreeMode('branch')">🌿 نمای درختی شاخه‌دار</button>
+    </div>
+
+    <div class="sun-wrap">
+      <div id="sun-controls">
+        <div class="breadcrumb" id="sun-crumb" onclick="resetSunRoot()">🏠 مرکز درخت: سید احمد (احمد بابا)</div>
+        <div style="font-size:.78rem;color:#6b7280;margin-bottom:6px">برای مشاهده مشخصات یا تمرکز روی هر شاخه، روی نام فرد ضربه بزنید</div>
+        <svg id="sunburst-svg" viewBox="0 0 500 500"></svg>
+      </div>
+      <div id="branch-tree" class="tree-scroll"></div>
+      <div id="node-detail" class="detail-modal"></div>
+    </div>
+  </div>
+
+  <div id="g" class="sec">
+    <div class="card"><h3>🖼️ گالری تصاویر بزرگان</h3><p>تصاویر مرمت‌شده بزرگان خاندان (بی‌بی سارا، عبدالرحمان احمدیان و سایر بزرگان) در این بخش نمایش داده می‌شود.</p></div>
+  </div>
+
+  <div id="m" class="sec">
+    <div class="card">
+      <h3>📍 موقعیت آرامگاه احمد بابا</h3>
+      <p>برای مسیریابی دقیق به سمت آرامگاه و زیارت اهل قبور روی دکمه زیر بزنید:</p>
+      <a href="https://maps.app.goo.gl/4EPRqnwwC6BmbSeZ8" target="_blank" class="btn">🗺️ باز کردن نقشه Google Maps</a>
+    </div>
+  </div>
+
+  <div id="a" class="sec">
+    <div class="card">
+      <h3>🏛️ معرفی و کارگروه اجرایی سامانه</h3>
+      <p>این سامانه دیجیتال با هدف صیانت از اصالت، شناخت ریشه‌ها و تحکیم صله رحم خاندان جلیل‌القدر احمد بابا طراحی شده است.</p>
+      <p>🔹 <b>طراح، معمار نرم‌افزار و مجری فنی:</b> سید علی خلیلی<br>
+      🔹 <b>مدیران و گردآورندگان:</b> سید محمد سلیم احمدیان، سید موسی خوجه‌ای، سید عبدالحلیم خوجه‌ای<br>
+      📅 <b>تاریخ راه‌اندازی:</b> آذر ۱۴۰۴</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const db=[
+{b:"رحیم‌وردی",t:"شاخه رحیم‌وردی",n:"سید محمد سلیم احمدیان",f:"رحیم وردی",g:"سید احمد بابا",s:"سیده سمیه خلیلی",c:"۱. آسیه سادات | ۲. هایده سادات | ۳. سید سراج‌الدین | ۴. سیده صالحه",l:"استان گلستان، کلاله - روستای یاساقلق شمالی",st:"در قید حیات"},
+{b:"عبدالغفور",t:"شاخه سید عبدالغفور خلیلی",n:"سید علی خلیلی",f:"سید عبدالقادر خلیلی",g:"سید عبدالغفور خلیلی",s:"آی ناز آق آتابای",c:"۱. سید محمد ایلیا | ۲. سید ایلهان",l:"استان گلستان، شهرستان گنبدکاووس",st:"در قید حیات"},
+{b:"عبدالجلیل",t:"شاخه سید عبدالجلیل خلیلی",n:"سید عبدالجلیل خلیلی",f:"سید عبدالباقی",g:"سید عبدالجلیل",s:"سیده الهه خواجه‌ای",c:"۱. طهورا سادات | ۲. نورا سادات",l:"استان گلستان، کلاله - روستای کورلر",st:"در قید حیات"},
+{b:"عبدالجلیل",t:"شاخه سید عبدالجلیل خلیلی",n:"سید عبدالباقی خلیلی",f:"سید عبدالجلیل",g:"سید احمد بابا",s:"خدیجه خوجه‌ای و بی‌بی سارا الور",c:"۱. سید عبدالله | ۲. سید احمد | ۳. سید رسول | ۴. سیده سمیه | ۵. سید طاها | ۶. سیده معظم | ۷. سید عبدالجلیل",l:"استان گلستان، کلاله - روستای کورلر",st:"مرحوم"},
+{b:"رحیم‌وردی",t:"شاخه رحیم‌وردی / عبدالرحمن",n:"کریم‌بردی احمدیان",f:"عبدالرحمن احمدیان",g:"رحیم‌وردی ایشان",s:"رقیه",c:"۱. ضحی | ۲. زینب | ۳. آی‌گل",l:"تهران، دماوند، آبسرد",st:"در قید حیات"},
+{b:"محمود ایشان",t:"شاخه سید محمود ایشان",n:"سید موسی خوجه‌ای",f:"سید عبدالعزیز خوجه‌ای",g:"سید محمود ایشان",s:"مدینه ممی زاده خواجوی",c:"۱. سید آرتا",l:"تهران",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سید سلیمان ایشان",n:"سید حمید خوجه‌ای",f:"مرحوم سید عثمان خوجه‌ای",g:"سید سلیمان",s:"مارال دم شناس",c:"۱. زهرا سادات خوجه | ۲. سید محمدرسول | ۳. سید عثمان",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"محمود ایشان",t:"شاخه سید محمود ایشان",n:"سید رضا خوجه‌ای",f:"سید عبدالعزیز خوجه‌ای",g:"سید محمود ایشان",s:"سیده اعظم خلیلی",c:"۱. سید حمزه | ۲. انسیه سادات | ۳. حانیه سادات | ۴. فاطمه سادات | ۵. ثنا سادات",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"عبدالغفور",t:"شاخه سید عبدالغفور خلیلی",n:"سید محمدصدرا خلیلی",f:"سید عبدالقادر خلیلی",g:"سید عبدالغفور خلیلی",s:"خدیجه مرادی",c:"۱. مطهره سادات | ۲. سید محمدمصطفی",l:"استان گلستان، کلاله - روستای کورلر",st:"در قید حیات"},
+{b:"عبدالغفور",t:"شاخه سید عبدالغفور خلیلی",n:"سید عبدالقادر خلیلی",f:"سید عبدالغفور خلیلی",g:"سید عبدالجلیل خلیلی",s:"بی‌بی هاجر آسور",c:"۱. سید دانیال | ۲. سید طاهر | ۳. سید علی | ۴. سید محمدصدرا | ۵. سیده عاطفه",l:"استان گلستان، کلاله - روستای کورلر",st:"در قید حیات"},
+{b:"سایر",t:"شاخه مرحوم علی ایشان",n:"بهروز خوجه‌ای",f:"حسین خوجه‌ای",g:"مرحوم علی ایشان",s:"صفورا الهی",c:"۱. حلما | ۲. بصیر | ۳. سدنا",l:"تهران",st:"در قید حیات"},
+{b:"محمود ایشان",t:"شاخه سید محمود ایشان",n:"سید خلیل خوجه‌ای",f:"سید عبدالجبار خوجه‌ای",g:"سید محمود ایشان",s:"ماهیرا هادی",c:"۱. سید یاسین | ۲. سید محمدیوسف | ۳. سیده یاسمن",l:"استان گلستان، شهرستان کلاله",st:"در قید حیات"},
+{b:"محمود ایشان",t:"شاخه سید محمود ایشان",n:"سید محمد خوجه‌ای",f:"سید عبدالجبار خوجه‌ای",g:"سید محمود ایشان",s:"سلیمه احمدیان",c:"۱. سیده هانیه خوجه | ۲. سید احسان خوجه | ۳. سید عرفان",l:"استان گلستان، شهرستان کلاله",st:"در قید حیات"},
+{b:"محمود ایشان",t:"شاخه سید محمود ایشان",n:"سید عبدالحنان خوجه‌ای",f:"سید عبدالجبار خوجه‌ای",g:"سید محمود ایشان",s:"سیده عزیزه خوجه‌ای",c:"۱. سیده حفصه | ۲. سیده اسما | ۳. سیده حنیفه",l:"استان گلستان، شهرستان کلاله",st:"در قید حیات"},
+{b:"محمود ایشان",t:"شاخه سید محمود ایشان",n:"سید عبدالحلیم خوجه‌ای",f:"سید عبدالجبار خوجه‌ای",g:"سید محمود ایشان",s:"سیده صفورا خوجه‌ای",c:"۱. سید سنان | ۲. سید محمدصالح | ۳. سید دانیال",l:"استان گلستان، شهرستان کلاله",st:"در قید حیات"},
+{b:"رحیم‌وردی",t:"شاخه رحیم ایشان",n:"رحیم‌بردی احمدیان",f:"محمدامین احمدیان",g:"رحیم ایشان",s:"گلسحر امانی",c:"۱. ارمیا",l:"استان گلستان، شهرستان گنبد کاووس",st:"در قید حیات"},
+{b:"محمود ایشان",t:"شاخه سید محمود ایشان",n:"سید صادق خوجه‌ای",f:"سید محمود ایشان",g:"سید احمد بابا",s:"هاجر قاری",c:"۱. سیده الهه | ۲. سیده ثمینه | ۳. سیده فرشته | ۴. سیده فاطمه | ۵. سیده حوریه | ۶. سیده مروه | ۷. سیده مهلا",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سایر",t:"شاخه علی خوجه‌ای",n:"احمد خوجه‌ای",f:"عیسی خوجه‌ای",g:"علی خوجه‌ای",s:"سیده مستوره خوجه‌ای",c:"۱. امیرمحمد",l:"استان سمنان",st:"در قید حیات"},
+{b:"محمود ایشان",t:"شاخه سید محمود ایشان",n:"سید حمید خوجه‌ای",f:"سید عبدالعزیز خوجه‌ای",g:"سید محمود ایشان",s:"ثمینه السادات خوجه‌ای",c:"فاقد فرزند",l:"استان گلستان، شهرستان کلاله",st:"در قید حیات"},
+{b:"عبدالغفور",t:"شاخه سید عبدالغفور خلیلی",n:"سید طاهر خلیلی",f:"سید عبدالقادر خلیلی",g:"سید عبدالغفور خلیلی",s:"مبینا آسور",c:"۱. سید آرسام | ۲. سیده سودا",l:"استان گلستان، شهرستان گنبد کاووس",st:"در قید حیات"},
+{b:"عبدالجلیل",t:"شاخه سید عبدالجلیل خلیلی",n:"سید طاها خلیلی",f:"سید عبدالباقی خلیلی",g:"سید عبدالجلیل خلیلی",s:"هاجر سعدی",c:"۱. سیده فاطمه | ۲. سید محمد | ۳. سیده اصیلا",l:"استان گلستان، کلاله - روستای قوجمز",st:"در قید حیات"},
+{b:"رحیم‌وردی",t:"شاخه رحیم‌وردی احمدیان",n:"سبحان بردی احمدیان",f:"عبدالرحمان احمدیان",g:"رحیم وردی احمدیان",s:"سیده سعیده خوجه‌ای",c:"۱. محمدمسعود | ۲. آیلین | ۳. محمدفؤاد",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"محمود ایشان",t:"شاخه سید محمود ایشان",n:"سید عبدالجبار خوجه‌ای",f:"مرحوم سید محمود ایشان",g:"مرحوم احمد بابا",s:"فاطمه احمدیان",c:"۱. سید محمد | ۲. سیده رابعه | ۳. سیده زینب | ۴. سید خلیل | ۵. سید عبدالحنان | ۶. سید عبدالحلیم | ۷. سیده سعیده | ۸. سیده زهرا",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سایر",t:"شاخه محمدامین احمدیان",n:"سعید احمدیان",f:"عبدالکریم احمدیان",g:"محمدامین احمدیان",s:"هادیه قلی پاش",c:"فاقد فرزند",l:"استان گلستان، کلاله - شهر فراغی",st:"در قید حیات"},
+{b:"سایر",t:"شاخه حاجی محمد خوجه‌ای",n:"محمود خوجه‌ای",f:"حاجی محمد خوجه‌ای",g:"احمد بابا",s:"اراز بی‌بی ممی پور",c:"۱. میکائیل | ۲. مونا",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سید سلیمان ایشان",n:"سید عثمان خوجه‌ای",f:"سید سلیمان خوجه‌ای",g:"سلیمان ایشان",s:"عایشه بهتاژ",c:"۱. سید هادی | ۲. سیده شمشاد",l:"استان گلستان، کلاله - روستای یاساقلق",st:"مرحوم"},
+{b:"سلیمان ایشان",t:"شاخه سید سلیمان ایشان",n:"سید حبیب‌الله خوجه‌ای",f:"مرحوم سید عثمان خوجه‌ای",g:"سید سلیمان ایشان",s:"حبیبه سعیدی",c:"۱. سیده راحله | ۲. سید امیررضا | ۳. یگانه السادات | ۴. سیده طهورا | ۵. سید ایمان",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سید عثمان خوجه‌ای",n:"وحید خوجه‌ای",f:"یوسف خوجه‌ای",g:"سید عثمان خوجه‌ای",s:"زلیخا خوجه‌ای",c:"فاقد فرزند",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سید سلیمان ایشان",n:"سید طاهر خوجه‌ای",f:"سید عثمان خوجه‌ای",g:"سید سلیمان ایشان",s:"مریم حمزه تمک",c:"۱. سید برهان | ۲. سیده زلیخا | ۳. سیده انیسه",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سید سلیمان ایشان",n:"سید یوسف خوجه‌ای",f:"سید عثمان خوجه‌ای",g:"سید سلیمان ایشان",s:"مرحومه عوض بیکه بابایی و زینب یولی زاده",c:"۱. سید وحید | ۲. سید مبین | ۳. سیده ام‌کلثوم | ۴. سیده فرشته",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سید سلیمان ایشان",n:"سید عبدالقادر خوجه‌ای",f:"سید عثمان خوجه‌ای",g:"سید سلیمان ایشان",s:"ام‌کلثوم پرناک",c:"۱. سیده اسرا | ۲. سیده حسنا | ۳. سید صدرا",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سید سلیمان ایشان",n:"سید مهدی خوجه‌ای",f:"سید عثمان خوجه‌ای",g:"سید سلیمان ایشان",s:"سیده مرجانه سعیدی",c:"۱. سید فاتح | ۲. سید هاتف",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"عبدالجلیل",t:"شاخه سید عبدالجلیل خلیلی",n:"سید احمد خلیلی",f:"سید عبدالباقی خلیلی",g:"سید عبدالجلیل خلیلی",s:"سیده زهرا خوجه‌ای",c:"۱. سید محمدحسان | ۲. سید محمدامین | ۳. سید علی",l:"استان گلستان، شهرستان کلاله",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سید سلیمان ایشان",n:"عبدالباقی خوجه‌ای",f:"سید عثمان خوجه",g:"سلیمان ایشان",s:"محمدصلاح عالیه ایشانی",c:"۱. طیبه خوجه",l:"استان گلستان، شهرستان کلاله",st:"در قید حیات"},
+{b:"محمود ایشان",t:"شاخه سید محمود ایشان",n:"سید صدیق خوجه‌ای",f:"سید محمود ایشان",g:"سید احمد بابا",s:"منیژه سادات جلیلی",c:"۱. سید میثم | ۲. سیده محدثه | ۳. سیده زهرا | ۴. سیده حسنا",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"عبدالجلیل",t:"شاخه سید عبدالجلیل خلیلی",n:"سید محمدرشید خلیلی",f:"سید عبدالغفور خلیلی",g:"سید عبدالجلیل خلیلی",s:"نوروزبیکه",c:"۱. سیده راضیه | ۲. سیده سحر | ۳. سیده مائده | ۴. سید محمدجواد",l:"استان گلستان، کلاله - روستای کورلر",st:"در قید حیات"},
+{b:"عبدالجلیل",t:"شاخه سید عبدالجلیل خلیلی",n:"سید شاه‌نظر خلیلی",f:"سید عبدالغفور خلیلی",g:"سید عبدالجلیل خلیلی",s:"اقول جمال",c:"۱. سیده مرضیه | ۲. سیده عارفه | ۳. سید عارف",l:"استان گلستان، کلاله - روستای کورلر",st:"در قید حیات"},
+{b:"عبدالجلیل",t:"شاخه سید عبدالجلیل خلیلی",n:"سید رسول خلیلی",f:"سید عبدالباقی خلیلی",g:"سید عبدالجلیل خلیلی",s:"محبوبه قاری",c:"۱. سیده حدیثه | ۲. سید محمدحافظ | ۳. سید اویس",l:"استان گلستان، شهرستان کلاله",st:"در قید حیات"},
+{b:"عبدالجلیل",t:"شاخه سید عبدالجلیل خلیلی",n:"سید عبدالله خلیلی",f:"سید عبدالباقی خلیلی",g:"سید عبدالجلیل خلیلی",s:"حلیمه ممی‌پور",c:"۱. سیده سامیه | ۲. سیده فرزانه | ۳. سیده فهیمه",l:"استان گلستان، کلاله - روستای کورلر",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سلیمان ایشان",n:"نور محمد خوجه‌ای",f:"سلیمان ایشان",g:"احمد بابا",s:"خدیجه ارازی",c:"۱. مرحوم اسکندر | ۲. احمد | ۳. احد | ۴. حامد | ۵. مرحوم خالد | ۶. دواغ | ۷. منیره",l:"استان گلستان، کلاله - روستای یاساقلق",st:"مرحوم"},
+{b:"سلیمان ایشان",t:"شاخه سلیمان ایشان",n:"خالد خوجه‌ای",f:"نور محمد خوجه‌ای",g:"سلیمان ایشان",s:"مرضیه فیضی",c:"۱. اویس",l:"استان گلستان، کلاله - روستای یاساقلق",st:"مرحوم"},
+{b:"سلیمان ایشان",t:"شاخه نور محمد خوجه‌ای",n:"سامان خوجه‌ای",f:"احمد خوجه‌ای",g:"نور محمد خوجه‌ای",s:"فوزیه اسماعیل‌زاده",c:"-",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سلیمان ایشان",n:"احمد خوجه‌ای",f:"نور محمد خوجه‌ای",g:"سلیمان ایشان",s:"طیبه خلیلی",c:"۱. سامان | ۲. سلمان",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سلیمان ایشان",n:"احد خوجه‌ای",f:"نور محمد خوجه‌ای",g:"سلیمان ایشان",s:"مریم حقی",c:"۱. صهیب | ۲. امیرحسین | ۳. محمدامین",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سلیمان ایشان",n:"حامد خوجه‌ای",f:"نور محمد خوجه‌ای",g:"سلیمان ایشان",s:"نسیبه حقی",c:"۱. بشرا | ۲. محمدصالح | ۳. محمدفاتح",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"عبدالجلیل",t:"شاخه سید عبدالجلیل خلیلی",n:"سید عبدالغفور خلیلی",f:"سید عبدالجلیل خلیلی",g:"احمد بابا",s:"صفیه",c:"۱. سید عبدالقادر خلیلی | ۲. سید محمدرشید جلیلی | ۳. سید شاه‌نظر جلیلی | ۴. بی‌بی هاجر جلیلی | ۵. سید عبدالصمد خلیلی | ۶. بی‌بی مریم جلیلی | ۷. سید ابراهیم خلیلی | ۸. منیژه سادات جلیلی",l:"استان گلستان، کلاله - روستای کورلر",st:"مرحوم"},
+{b:"عقل خوجه",t:"شاخه عقل خوجه",n:"رحیم وردی احمدیان",f:"سید احمد",g:"عقل خوجه",s:"هاجر",c:"۱. فاطمه | ۲. آنه جمال | ۳. عایشه | ۴. مریم | ۵. امه طلا",l:"استان گلستان، کلاله - روستای یاساقلق",st:"مرحوم"},
+{b:"سلیمان ایشان",t:"شاخه سلیمان ایشان",n:"عبدالمطلب خوجه‌ای",f:"حاجی محمد خوجه‌ای",g:"سلیمان ایشان",s:"منیره خوجه‌ای",c:"۱. محمدصدرا | ۲. مهیسا | ۳. ماهلین",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سلیمان ایشان",n:"مجید خوجه‌ای",f:"حاجی محمد خوجه‌ای",g:"سلیمان ایشان",s:"خدیجه فیضی‌زاده",c:"۱. محمدصفا | ۲. سونای | ۳. مروه",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سلیمان ایشان",n:"محمود خوجه‌ای",f:"حاجی محمد خوجه‌ای",g:"سلیمان ایشان",s:"اراز بی‌بی ممی‌پور",c:"۱. میکاییل | ۲. مونا | ۳. موانا",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"},
+{b:"سلیمان ایشان",t:"شاخه سلیمان ایشان",n:"محمد خوجه‌ای",f:"حاجی محمد خوجه‌ای",g:"سلیمان ایشان",s:"حبیبه سعدی",c:"۱. محمدمصطفی",l:"استان گلستان، کلاله - روستای یاساقلق",st:"در قید حیات"}
+];
+
+let curB='all';
+function setB(b,el){
+  curB=b;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  run();
+}
+function run(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const res=db.filter(p=>{
+    const mB=curB==='all'||p.b===curB;
+    const mQ=!q||[p.n,p.f,p.g,p.s,p.c,p.l,p.t].some(v=>(v||'').toLowerCase().includes(q));
+    return mB&&mQ;
+  });
+  document.getElementById('stat').innerHTML=`📊 آمار نمایش‌داده‌شده: ${res.length} از ${db.length} خانوار`;
+  document.getElementById('list').innerHTML=res.map(p=>
+    `<div class="card"><span class="tag">#${p.t.replace(/ /g,'_')}</span><div class="name">👤 ${p.n}</div><div>👨🏻 پدر: ${p.f} | 👴🏻 پدربزرگ: ${p.g}</div><div>💍 همسر: ${p.s}</div><div class="kids">👨‍👩‍👧‍👦 فرزندان: ${p.c}</div><div style="margin-top:6px;font-size:.88rem">📍 ${p.l}</div><div class="${p.st==='مرحوم'?'dead':'alive'}">${p.st==='مرحوم'?'🕊️ وضعیت حیات: مرحوم':'✅ وضعیت حیات: در قید حیات'}</div></div>`
+  ).join('');
+}
+function go(id,btn){
+  document.querySelectorAll('.sec').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='sun'){ initTreeData(); }
+}
+
+let treeNodes = {};
+let currentRootId = 'ROOT';
+
+function cleanName(name) {
+  return (name || '').replace(/^(مرحوم|مرحومه)\s+/g, '').trim();
+}
+
+function buildHierarchy() {
+  treeNodes = {
+    'ROOT': { id: 'ROOT', name: 'سید احمد (احمد بابا)', father: 'عقل خوجه', grand: 'فیض الله', spouse: 'آی جمال و نوروز بیکه', kids: 'رحیم‌وردی، محمود، سلیمان، عبدالجلیل، عبدالغفور', loc: 'آرامگاه احمد بابا', st: 'مرحوم', parentId: null, children: [], branch: 'اصلی' },
+    'B_RAHIM': { id: 'B_RAHIM', name: 'شاخه رحیم‌وردی ایشان', father: 'سید احمد', grand: 'عقل خوجه', spouse: 'بی‌بی سارا / هاجر', kids: 'عبدالرحمان، محمدامین، محمدسلیم', loc: 'یاساقلق / کلاله', st: 'مرحوم', parentId: 'ROOT', children: [], branch: 'رحیم‌وردی' },
+    'B_MAHMOOD': { id: 'B_MAHMOOD', name: 'شاخه سید محمود ایشان', father: 'سید احمد', grand: 'عقل خوجه', spouse: 'حمیده، جمیله، امینه، عایشه', kids: 'عبدالجبار، عبدالعزیز، حسین، صادق، صدیق', loc: 'یاساقلق / کلاله', st: 'مرحوم', parentId: 'ROOT', children: [], branch: 'محمود ایشان' },
+    'B_SOLAYMAN': { id: 'B_SOLAYMAN', name: 'شاخه سید سلیمان ایشان', father: 'سید احمد', grand: 'عقل خوجه', spouse: 'نامشخص', kids: 'عثمان، نورمحمد، حاجی محمد', loc: 'یاساقلق / کلاله', st: 'مرحوم', parentId: 'ROOT', children: [], branch: 'سلیمان ایشان' },
+    'B_JALIL': { id: 'B_JALIL', name: 'شاخه سید عبدالجلیل و عبدالغفور', father: 'سید احمد', grand: 'عقل خوجه', spouse: 'نامشخص', kids: 'عبدالباقی، عبدالغفور', loc: 'کورلر / کلاله', st: 'مرحوم', parentId: 'ROOT', children: [], branch: 'عبدالجلیل' },
+    'B_OTHER': { id: 'B_OTHER', name: 'سایر شاخه‌های خاندان', father: 'سید احمد', grand: 'عقل خوجه', spouse: '-', kids: 'علی ایشان، علی خوجه‌ای', loc: 'مناطق مختلف', st: 'مرحوم', parentId: 'ROOT', children: [], branch: 'سایر' }
+  };
+
+  treeNodes['ROOT'].children = ['B_RAHIM', 'B_MAHMOOD', 'B_SOLAYMAN', 'B_JALIL', 'B_OTHER'];
+
+  db.forEach((p, idx) => {
+    const id = 'P_' + idx;
+    let defaultBranch = 'B_OTHER';
+    if (p.b === 'رحیم‌وردی' || p.b === 'عقل خوجه') defaultBranch = 'B_RAHIM';
+    else if (p.b === 'محمود ایشان') defaultBranch = 'B_MAHMOOD';
+    else if (p.b === 'سلیمان ایشان') defaultBranch = 'B_SOLAYMAN';
+    else if (p.b === 'عبدالجلیل' || p.b === 'عبدالغفور') defaultBranch = 'B_JALIL';
+
+    treeNodes[id] = {
+      id: id,
+      name: p.n,
+      father: p.f,
+      grand: p.g,
+      spouse: p.s,
+      kids: p.c,
+      loc: p.l,
+      st: p.st,
+      parentId: defaultBranch,
+      children: [],
+      branch: p.b
+    };
+  });
+
+  Object.values(treeNodes).forEach(node => {
+    if (!node.id.startsWith('P_')) return;
+    const fClean = cleanName(node.father);
+    const parentNode = Object.values(treeNodes).find(cand => cand.id !== node.id && cand.id.startsWith('P_') && cleanName(cand.name) === fClean);
+    if (parentNode) {
+      node.parentId = parentNode.id;
+    }
+  });
+
+  Object.values(treeNodes).forEach(node => {
+    if (node.parentId && treeNodes[node.parentId]) {
+      if (!treeNodes[node.parentId].children.includes(node.id)) {
+        treeNodes[node.parentId].children.push(node.id);
+      }
+    }
+  });
+}
+
+let treeInitialized = false;
+function initTreeData() {
+  if (!treeInitialized) {
+    buildHierarchy();
+    populateFinder();
+    treeInitialized = true;
+  }
+  renderSunburst(currentRootId);
+  renderBranchTree();
+}
+
+function populateFinder() {
+  const s1 = document.getElementById('p1-sel');
+  const s2 = document.getElementById('p2-sel');
+  const list = Object.values(treeNodes).filter(n => n.id.startsWith('P_')).sort((a,b) => a.name.localeCompare(b.name, 'fa'));
+  const opts = '<option value="">انتخاب فرد...</option>' + list.map(n => `<option value="${n.id}">${n.name} (فرزند ${n.father})</option>`).join('');
+  s1.innerHTML = opts;
+  s2.innerHTML = opts;
+}
+
+function getAncestors(id) {
+  const path = [];
+  let curr = treeNodes[id];
+  while (curr) {
+    path.push(curr);
+    curr = curr.parentId ? treeNodes[curr.parentId] : null;
+  }
+  return path;
+}
+
+function calcRel() {
+  const id1 = document.getElementById('p1-sel').value;
+  const id2 = document.getElementById('p2-sel').value;
+  const out = document.getElementById('rel-output');
+  if (!id1 || !id2) { out.style.display = 'none'; return; }
+  if (id1 === id2) {
+    out.style.display = 'block';
+    out.innerHTML = '✅ هر دو انتخاب مربوط به یک فرد واحد است.';
+    return;
+  }
+
+  const p1 = getAncestors(id1);
+  const p2 = getAncestors(id2);
+  let lca = null, d1 = -1, d2 = -1;
+
+  for (let i = 0; i < p1.length; i++) {
+    const j = p2.findIndex(x => x.id === p1[i].id);
+    if (j !== -1) {
+      lca = p1[i];
+      d1 = i;
+      d2 = j;
+      break;
+    }
+  }
+
+  let relationText = 'خویشاوند نسبی / سببی از خاندان احمد بابا';
+  if (d1 === 1 && d2 === 0) relationText = `${treeNodes[id1].name} فرزندِ ${treeNodes[id2].name} است.`;
+  else if (d1 === 0 && d2 === 1) relationText = `${treeNodes[id1].name} پدرِ ${treeNodes[id2].name} است.`;
+  else if (d1 === 2 && d2 === 0) relationText = `${treeNodes[id1].name} نوهِ ${treeNodes[id2].name} است.`;
+  else if (d1 === 0 && d2 === 2) relationText = `${treeNodes[id1].name} پدربزرگِ ${treeNodes[id2].name} است.`;
+  else if (d1 === 1 && d2 === 1) relationText = 'برادر / خواهر (فرزندان یک پدر)';
+  else if (d1 === 2 && d2 === 2) relationText = 'پسرعمو / دخترعمو (نوادگان یک پدربزرگ)';
+  else if ((d1 === 2 && d2 === 1) || (d1 === 1 && d2 === 2)) relationText = 'عمو / برادرزاده';
+  else if (d1 === 3 && d2 === 3) relationText = 'فرزندان پسرعمو (نسل سوم از جد مشترک)';
+
+  out.style.display = 'block';
+  out.innerHTML = `🔗 <b>نسبت یافت‌شده:</b> ${relationText}<br>🌳 <b>جد یا شاخه مشترک:</b> ${lca ? lca.name : 'سید احمد (احمد بابا)'}<br>📍 <b>فاصله نسل:</b> ${d1} نسل تا جد مشترک از نفر اول و ${d2} نسل از نفر دوم`;
+}
+
+function showNodeDetail(id) {
+  const n = treeNodes[id];
+  if (!n) return;
+  const box = document.getElementById('node-detail');
+  box.style.display = 'block';
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"> <span class="tag">#${n.branch}</span> <button onclick="document.getElementById('node-detail').style.display='none'" style="border:none;background:#fee2e2;color:#991b1b;border-radius:50%;width:24px;height:24px;cursor:pointer;font-weight:bold">×</button> </div> <div class="name">👤 ${n.name}</div> <div>👨🏻 پدر: ${n.father} | 👴🏻 پدربزرگ: ${n.grand}</div> <div>💍 همسر: ${n.spouse}</div> <div class="kids">👨‍👩‍👧‍👦 فرزندان: ${n.kids}</div> <div style="margin-top:6px;font-size:.86rem">📍 ${n.loc}</div> <div class="${n.st==='مرحوم'?'dead':'alive'}">${n.st==='مرحوم'?'🕊️ وضعیت حیات: مرحوم':'✅ وضعیت حیات: در قید حیات'}</div> ${n.children.length > 0 && n.id !== currentRootId ? `<button class="btn" style="padding:8px;font-size:.82rem;margin-top:8px" onclick="renderSunburst('${n.id}')">🔍 تمرکز درخت خورشیدی روی شاخه ${n.name}</button>` : ''}`;
+}
+
+function resetSunRoot() {
+  renderSunburst('ROOT');
+}
+
+function polarToCartesian(cx, cy, r, angleInDegrees) {
+  const rad = (angleInDegrees - 90) * Math.PI / 180.0;
+  return { x: cx + (r * Math.cos(rad)), y: cy + (r * Math.sin(rad)) };
+}
+
+function describeArc(cx, cy, rIn, rOut, startAngle, endAngle) {
+  if (endAngle - startAngle >= 359.9) endAngle = startAngle + 359.5;
+  const p1 = polarToCartesian(cx, cy, rOut, endAngle);
+  const p2 = polarToCartesian(cx, cy, rOut, startAngle);
+  const p3 = polarToCartesian(cx, cy, rIn, startAngle);
+  const p4 = polarToCartesian(cx, cy, rIn, endAngle);
+  const largeArc = endAngle - startAngle <= 180 ? "0" : "1";
+  return ["M", p1.x, p1.y, "A", rOut, rOut, 0, largeArc, 0, p2.x, p2.y, "L", p3.x, p3.y, "A", rIn, rIn, 0, largeArc, 1, p4.x, p4.y, "Z"].join(" ");
+}
+
+function renderSunburst(rootId) {
+  currentRootId = rootId;
+  const root = treeNodes[rootId];
+  document.getElementById('sun-crumb').innerHTML = rootId === 'ROOT'
+    ? '🏠 مرکز درخت: سید احمد (احمد بابا)'
+    : `🔙 بازگشت به کل خاندان | مرکز فعلی: ${root.name}`;
+
+  const svg = document.getElementById('sunburst-svg');
+  const cx = 250, cy = 250;
+  const colors = ['#1e4d34', '#2d6a4f', '#40916c', '#b68d40', '#9c6644', '#3d5a80'];
+  let html = '';
+
+  html += `<circle cx="${cx}" cy="${cy}" r="62" fill="#133322" stroke="#d4af37" stroke-width="3" style="cursor:pointer" onclick="showNodeDetail('${root.id}')"/>`;
+  const rootShort = root.name.length > 18 ? root.name.slice(0, 17) + '..' : root.name;
+  html += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#d4af37" font-size="11" font-weight="bold" style="pointer-events:none">${rootShort}</text>`;
+  html += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#fff" font-size="9" style="pointer-events:none">(${root.children.length} زیرشاخه)</text>`;
+
+  const ring1 = root.children.map(id => treeNodes[id]).filter(Boolean);
+  if (ring1.length > 0) {
+    const step1 = 360 / ring1.length;
+    ring1.forEach((n1, i) => {
+      const a1 = i * step1;
+      const a2 = (i + 1) * step1;
+      const col = colors[i % colors.length];
+      html += `<path d="${describeArc(cx, cy, 66, 145, a1 + 0.6, a2 - 0.6)}" fill="${col}" stroke="#fff" stroke-width="1.5" style="cursor:pointer" onclick="showNodeDetail('${n1.id}')"/>`;
+
+      const mid1 = (a1 + a2) / 2;
+      const pos1 = polarToCartesian(cx, cy, 106, mid1);
+      const lbl1 = n1.name.replace('شاخه ', '').slice(0, 14);
+      html += `<text x="${pos1.x}" y="${pos1.y}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="9.5" font-weight="bold" style="pointer-events:none">${lbl1}</text>`;
+
+      const ring2 = n1.children.map(id => treeNodes[id]).filter(Boolean);
+      if (ring2.length > 0) {
+        const step2 = (a2 - a1) / ring2.length;
+        ring2.forEach((n2, j) => {
+          const b1 = a1 + j * step2;
+          const b2 = a1 + (j + 1) * step2;
+          html += `<path d="${describeArc(cx, cy, 149, 238, b1 + 0.4, b2 - 0.4)}" fill="${col}" fill-opacity="0.72" stroke="#fff" stroke-width="1" style="cursor:pointer" onclick="showNodeDetail('${n2.id}')"/>`;
+          if (b2 - b1 > 7) {
+            const mid2 = (b1 + b2) / 2;
+            const pos2 = polarToCartesian(cx, cy, 194, mid2);
+            const lbl2 = n2.name.slice(0, 12);
+            html += `<text x="${pos2.x}" y="${pos2.y}" text-anchor="middle" dominant-baseline="middle" fill="#133322" font-size="8.5" font-weight="bold" style="pointer-events:none">${lbl2}</text>`;
+          }
+        });
+      }
+    });
+  }
+
+  svg.innerHTML = html;
+}
+
+function switchTreeMode(mode) {
+  document.getElementById('btn-radial').classList.toggle('active', mode === 'radial');
+  document.getElementById('btn-branch').classList.toggle('active', mode === 'branch');
+  document.getElementById('sun-controls').style.display = mode === 'radial' ? 'block' : 'none';
+  document.getElementById('branch-tree').style.display = mode === 'branch' ? 'block' : 'none';
+}
+
+function buildBranchHtml(id, isRoot = false) {
+  const n = treeNodes[id];
+  if (!n) return '';
+  const hasKids = n.children && n.children.length > 0;
+  let html = `<li class="tree-li">`;
+  if (hasKids) {
+    html += `<span class="node-toggle" onclick="toggleBranch('${id}', this)">-</span>`;
+  }
+  html += `<span class="node-pill ${isRoot ? 'root-pill' : ''}" onclick="showNodeDetail('${id}')">${n.name} ${n.st === 'مرحوم' ? '🕊️' : ''}</span>`;
+  if (hasKids) {
+    html += `<ul class="tree-ul" id="ul_${id}">` + n.children.map(cid => buildBranchHtml(cid)).join('') + `</ul>`;
+  }
+  html += `</li>`;
+  return html;
+}
+
+function toggleBranch(id, btn) {
+  const ul = document.getElementById('ul_' + id);
+  if (!ul) return;
+  const hidden = ul.style.display === 'none';
+  ul.style.display = hidden ? 'block' : 'none';
+  btn.textContent = hidden ? '-' : '+';
+}
+
+function renderBranchTree() {
+  document.getElementById('branch-tree').innerHTML = `<ul class="tree-ul" style="border:none;padding:0">${buildBranchHtml('ROOT', true)}</ul>`;
+}
+
+run();
+</script>
+</body>
+</html>
